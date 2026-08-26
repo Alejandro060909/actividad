@@ -10,6 +10,11 @@
                 hx-target="closest tr"
                 hx-swap="outerHTML">Editar</button>
         <button class="btn btn-sm btn-outline-danger"
+                hx-get=""
+                hx-target="#tabla-libros"
+                hx-swap="outerHTML"
+                hx-confirm="¿Borrar este autor?">ver autor/es</button>
+        <button class="btn btn-sm btn-outline-danger"
                 hx-delete="/autores/{{ autor.id }}"
                 hx-target="#tabla-autores"
                 hx-swap="outerHTML"

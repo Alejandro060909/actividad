@@ -1,0 +1,15 @@
+{% macro fila_autor(autor) %}
+<tr>
+    <td>{{ autor.id }}</td>
+    <td type="text" class="form-control form-control-sm" name="nombre" value="{{ autor.nombre }}"></td>
+    <td type="text" class="form-control form-control-sm" name="pais" value="{{ autor.pais or '' }}"></td>
+    <td type="number" class="form-control form-control-sm" name="birthday" value="{{ autor.birthday or '' }}"></td>
+    <td class="text-end">
+        <button class="btn btn-sm btn-primary"
+                hx-get="/"
+                hx-target="closest tr"
+                hx-swap="outerHTML">cerrar</button>
+
+    </td>
+</tr>
+{% endmacro %}
