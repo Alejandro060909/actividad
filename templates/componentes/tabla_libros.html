@@ -1,0 +1,33 @@
+{% from "componentes/fila_ver_libros.html" import fila_libro %}
+
+{% macro tabla_libros(autor, libros) %}
+<div class="card" id="tabla-libros">
+    <div class="card-body">
+        <h5 class="card-title">Libros de {{ autor.nombre }}</h5>
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Año de publicación</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for libro in libros %}
+                {{ fila_libro(libro) }}
+                {% else %}
+                <tr>
+                    <td colspan="4">Este autor no tiene libros registrados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <button class="btn btn-sm btn-outline-secondary"
+                hx-get="/autores"
+                hx-target="#tabla-libros"
+                hx-select="#tabla-autores"
+                hx-swap="outerHTML">Cerrar</button>
+    </div>
+</div>
+{% endmacro %}

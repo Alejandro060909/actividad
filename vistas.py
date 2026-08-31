@@ -5,7 +5,7 @@ from dependencias import ConnectionDep
 from esquemas import AutorActualizar, AutorCrear
 from repository import (
     actualizar_autor, crear_autor, eliminar_autor,
-    obtener_autor, obtener_autores,
+    obtener_autor, obtener_autores, obtener_libros_autor,
 )
 
 router = APIRouter(tags=["vistas"])
@@ -74,7 +74,7 @@ async def actualizar_autor_vista(
     autor_actualizado = await obtener_autor(conn, autor_id)
     return templates.TemplateResponse(
         request=request,
-        name="templates/partials/fila_autor.html",
+        name="partials/fila_autor.htm",
         context={"autor": autor_actualizado},
     )
 
@@ -87,4 +87,14 @@ async def eliminar_autor_vista(request: Request, conn: ConnectionDep, autor_id: 
         request=request,
         name="partials/tabla_autores.html",
         context={"autores": autores},
+    )
+
+@router.get("/autores/{autor_id}/ver")
+async def ver_libros_vista(request: Request, conn: ConnectionDep, autor_id: int):
+    autor = await obtener_autor(conn, autor_id)
+    libros = await obtener_libros_autor(conn, autor_id)
+    return templates.TemplateResponse(
+        request=request,
+        name="partials/tabla_libros.html",
+        context={"autor": autor, "libros": libros},
     )

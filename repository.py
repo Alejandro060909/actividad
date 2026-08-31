@@ -27,3 +27,14 @@ async def actualizar_autor(conn, autor_id, nombre, pais, birthday) -> dict | Non
 async def eliminar_autor(conn, autor_id: int) -> bool:
     result = await conn.execute("DELETE FROM autores WHERE id = $1", autor_id)
     return result == "DELETE 1"
+
+async def obtener_libros_autor(conn, autor_id: int) -> list[dict]:
+    rows = await conn.fetch(
+        """
+        SELECT libros.titulo, libros.anio_publicacion FROM relacion
+            JOIN libros ON relacion.libros_id = libros.id 
+        WHERE relacion.autor1_id = $1
+        """,
+        autor_id,
+    )
+    return [dict(row) for row in rows]
