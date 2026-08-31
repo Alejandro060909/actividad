@@ -55,7 +55,17 @@ async def cancelar_edicion_vista(request: Request, conn: ConnectionDep, autor_id
     autor = await obtener_autor(conn, autor_id)
     return templates.TemplateResponse(
         request=request,
-        name="partials/fila_autor.html",
+        name="partials/fila_autor.htm",
+        context={"autor": autor},
+    )
+
+
+@router.get("/autores/{autor_id}/cerrar-libros")
+async def cerrar_libros_vista(request: Request, conn: ConnectionDep, autor_id: int):
+    autor = await obtener_autor(conn, autor_id)
+    return templates.TemplateResponse(
+        request=request,
+        name="partials/fila_autor.htm",
         context={"autor": autor},
     )
 

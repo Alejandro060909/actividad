@@ -11,7 +11,7 @@
                 hx-swap="outerHTML">Editar</button>
         <button class="btn btn-sm btn-outline-primary"
                 hx-get="/autores/{{ autor.id }}/ver"
-                hx-target="#tabla-autores"
+                hx-target="closest tr"
                 hx-swap="outerHTML"
                 >Ver libros</button>
         <button class="btn btn-sm btn-outline-danger"
